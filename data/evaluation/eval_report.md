@@ -1,6 +1,6 @@
 # Agent 离线评测报告（真实运行生成）
 
-- 生成时间：2026-12-27T15:10:16.287633+00:00
+- 生成时间：2026-12-27T15:22:05.157897+00:00
 - 评测用例数：245（seed=42，模拟数据）
 - 模型供应商：mock / mock-agent-v1
 - 说明：所有指标由真实系统运行计算；模拟数据/离线确定性模式，非伪造结果
@@ -21,11 +21,11 @@
 | Groundedness | 0.8608 |
 | Grounded Keyword Coverage | 0.9667 |
 | Failure Recovery Rate | 1.0 |
-| P50 Latency (ms) | 16.49 |
-| P95 Latency (ms) | 27.24 |
+| P50 Latency (ms) | 16.66 |
+| P95 Latency (ms) | 26.79 |
 | Token Usage | 0 |
 | Cost per Task | 0.0 |
-| cost_per_1k_tokens_config | 0.0 |
+| cost_per_1k_tokens_config | 0.002 |
 | approvals_triggered | 43 |
 | evaluation_retrieval_cases | 70 |
 | evaluation_recovery_cases | 8 |

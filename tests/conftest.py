@@ -1,8 +1,14 @@
 """全局测试隔离：每个测试使用独立内存数据库、检查点、缓存与模拟业务状态。"""
 from __future__ import annotations
 
+import os
 import sys
 import types
+
+# 自动化测试默认强制确定性 Mock 模型，避免消耗真实 API 凭证；
+# 真实模型联调请用 scripts/verify_live_llm.py 或 EAP_TEST_REAL_LLM=1。
+os.environ["LLM_PROVIDER"] = "mock"
+os.environ["LLM_API_KEY"] = ""
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
@@ -16,6 +22,8 @@ import app.database.models  # noqa: F401
 
 @pytest.fixture(autouse=True)
 def isolated_env(tmp_path, monkeypatch):
+    from app.core.config import get_settings
+    get_settings.cache_clear()
     import app.agent.checkpoint as ckpt_mod
     import app.api.deps as deps_mod
     import app.database.session as db_session

@@ -43,6 +43,15 @@ def _history_texts(state: AgentState) -> list[str]:
     return [str(m.content or "") for m in state.get("messages", []) if isinstance(m, (HumanMessage, AIMessage))]
 
 
+def _add_usage(state: AgentState, usage: Any) -> dict[str, int]:
+    total = dict(state.get("usage") or {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0})
+    if usage is not None:
+        total["prompt_tokens"] += int(getattr(usage, "prompt_tokens", 0))
+        total["completion_tokens"] += int(getattr(usage, "completion_tokens", 0))
+        total["total_tokens"] += int(getattr(usage, "total_tokens", 0))
+    return total
+
+
 def build_agent_graph(
     llm_client: LLMClient,
     registry: ToolRegistry | None = None,
@@ -71,7 +80,7 @@ def build_agent_graph(
             "pending_approval": None,
             "approval_decision": None,
             "status": "running",
-            "intent": plan.intent,
+            "usage": _add_usage(state, getattr(planner, "last_usage", None)),
             "steps": [*state.get("steps", []), f"planner:{plan.intent}"],
             "metadata": {**state.get("metadata", {}), "planner_type": plan.planner_type, "query": query, "memory_context": memory_ctx},
         }
@@ -193,6 +202,7 @@ def build_agent_graph(
             "messages": [AIMessage(content=answer)],
             "final_answer": answer,
             "citations": citations,
+            "usage": _add_usage(state, getattr(synthesizer, "last_usage", None)),
             "status": final_status,
             "steps": [*state.get("steps", []), "synthesizer"],
         }

@@ -1,0 +1,28 @@
+{
+  "_note": "模拟业务写操作状态，非真实企业系统",
+  "refunds": [
+    {
+      "mock_data": true,
+      "refund_id": "RF_bd40e4a9300b4f24ae981f1a3d90bb0e",
+      "order_id": "ORD-E0001",
+      "user_id": "u_alice",
+      "amount": 50.0,
+      "reason": "用户申请退款",
+      "status": "待审核",
+      "requires_supervisor_approval": false,
+      "created_at": "2026-12-27T15:25:42.979538+00:00"
+    }
+  ],
+  "tickets": [],
+  "address_updates": [
+    {
+      "mock_data": true,
+      "order_id": "ORD-A0001",
+      "user_id": "u_demo",
+      "old_address": "模拟市 B 区 2 号",
+      "new_address": "模拟市新地址 88 号",
+      "status": "已更新",
+      "updated_at": "2026-12-27T15:25:45.324989+00:00"
+    }
+  ]
+}

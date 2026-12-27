@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from app.agent.prompts import PLANNER_PROMPT
 from app.core.config import Settings, get_settings
 from app.core.logging import get_logger
-from app.llm import LLMClient, LLMMessage, LLMRequest
+from app.llm import LLMClient, LLMMessage, LLMRequest, LLMUsage
 from app.tools.registry import ToolRegistry
 
 logger = get_logger(__name__)
@@ -151,10 +151,11 @@ class LLMPlanner:
         self.client = client
         self.registry = registry
         self.settings = settings or get_settings()
+        self.last_usage: LLMUsage | None = None
 
     def plan(self, query: str, history: list[str] | None = None) -> Plan:
         tools = self.registry.list_specs()
-        prompt = PLANNER_PROMPT.format(tools=json.dumps(tools, ensure_ascii=False), query=query)
+        prompt = PLANNER_PROMPT.replace("{tools}", json.dumps(tools, ensure_ascii=False)).replace("{query}", query)
         messages = [LLMMessage(role="system", content="你是任务规划器，只输出合法 JSON。")]
         for h in (history or [])[-3:]:
             messages.append(LLMMessage(role="user", content=h))
@@ -166,6 +167,7 @@ class LLMPlanner:
                 response_format={"type": "json_object"},
             )
         )
+        self.last_usage = resp.usage
         try:
             raw = json.loads(resp.content)
             steps: list[PlanStep] = []

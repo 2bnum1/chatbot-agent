@@ -1,0 +1,84 @@
+id,category,query,expected_intent,predicted_intent,expected_tools,planned_tools,expected_status,actual_status,intent_ok,tools_ok,latency_ms,answer
+eval_0001,policy,七天无理由退款的条件是什么,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,2037.199,"根据知识库中的退款政策，七天无理由退款的条件如下：
+
+**适用条件（需同时满足）**
+- 自签收商品之日起 7 天内提出申请；
+- 商品保持完好、不影响二次销售；
+- 未超过质保激活范围。[1]
+
+**不适用七天无理由退款的商品**
+- 定制类商品；
+- 已拆封的个人护理用品；
+- 生鲜易腐商品；
+- 虚拟卡券。[1]
+
+**相关补充说明**
+- 退款金额等于订单实付金额，使用优惠券抵扣的部分不单独退还现金，按原支付渠道退回；七天无理由退款的往返运费由买家承担。[2]
+- 平台在收到退货并验收合格后 3 个工作日内发起退款，原路退回通常 1 至 5 个工作日到账。[2]
+- 订单已发货时，退款"
+eval_0002,policy,请问七天无理由退款的条件是什么？,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1847.722,"根据知识库中的退款政策，七天无理由退款的条件如下：
+
+**适用条件（需同时满足）**
+- 自签收商品之日起 7 天内提出申请；
+- 商品保持完好、不影响二次销售；
+- 未超过质保激活范围。[1]
+
+**不适用七天无理由退款的商品**
+- 定制类商品；
+- 已拆封的个人护理用品；
+- 生鲜易腐商品；
+- 虚拟卡券。[1]
+
+**补充说明**
+- 七天无理由退款的往返运费由买家承担。[2]
+- 退款金额等于订单实付金额，使用优惠券抵扣的部分不单独退还现金，按原支付渠道退回。[2]
+- 平台在收到退货并验收合格后 3 个工作日内发起退款，原路退回通常 1 至 5 个工作日到账。[2]
+- 订单已发货"
+eval_0003,policy,质量问题退款需要提供什么凭证,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1549.938,"根据退款政策，申请「质量缺陷退款」需要提供**照片或视频凭证** [1][2]。
+
+补充说明：
+- 适用条件：商品存在质量问题或与描述不符，需在签收后 15 天内申请 [1]。
+- 若退款申请被驳回，系统会在工单中说明原因，你可在 48 小时内补充凭证申诉 [3]。"
+eval_0004,policy,请问质量问题退款需要提供什么凭证？,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1699.043,"根据退款政策，申请「质量缺陷退款」需要提供**照片或视频凭证** [1][2]。
+
+补充说明：
+- 适用条件：商品存在质量问题或与描述不符，需在签收后 15 天内申请 [1]。
+- 若退款被驳回，系统会在工单中说明原因，您可在 48 小时内补充凭证申诉 [3]。"
+eval_0005,policy,优惠券抵扣的退款金额怎么计算,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,2210.924,"根据知识库中的退款政策，优惠券抵扣部分的退款计算方式如下：
+
+**退款金额计算**
+- 退款金额等于订单实付金额；使用优惠券抵扣的部分**不单独退还现金**，按原支付渠道退回 [1]。
+
+**相关退款时效与限制**
+- 平台在收到退货并验收合格后 3 个工作日内发起退款，原路退回通常 1 至 5 个工作日到账 [1]。
+- 订单已发货时，退款申请需要先完成退货物流；未发货订单可直接取消并全额退款 [1][3]。
+- 同一订单仅允许发起一次有效退款申请，重复提交将被幂等机制拦截 [3]。
+- 单笔退款金额超过 2000 元，或订单状态为「已部分退款」时，需要人工主管审批后方可执行 [3]。
+
+*"
+eval_0006,policy,请问优惠券抵扣的退款金额怎么计算？,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1761.143,"根据知识库中的退款政策，优惠券抵扣部分的退款计算方式如下：
+
+**退款金额等于订单实付金额**，使用优惠券抵扣的部分**不单独退还现金**，而是按原支付渠道退回 [1]。
+
+也就是说，优惠券抵扣的金额不会以现金形式单独退给您，退款按原支付渠道处理 [1]。
+
+补充说明：平台在收到退货并验收合格后 3 个工作日内发起退款，原路退回通常 1 至 5 个工作日到账 [1]。"
+eval_0007,policy,七天无理由退款的运费谁承担,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1524.695,根据知识库中的退款政策，七天无理由退款的往返运费由买家承担 [1]。
+eval_0008,policy,请问七天无理由退款的运费谁承担？,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1735.052,"根据知识库中的退款政策，**七天无理由退款的往返运费由买家承担** [1]。
+
+作为对比，如果是因商品质量问题或发错货产生的退货运费，则由平台承担 [1]。"
+eval_0009,policy,退款后多久能到账,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,1688.152,"根据知识库中的退款政策：
+
+- 平台在**收到退货并验收合格后 3 个工作日内发起退款**，退款按原支付渠道退回，**通常 1 至 5 个工作日到账** [1]。
+- 若订单已发货，退款申请需先完成退货物流；未发货订单可直接取消并全额退款 [1][2]。
+- 退款进度可通过订单号查询，状态包括待审核、待退货、退款中、已完成、已驳回 [2]。
+
+因此，到账时间取决于退货验收和原支付渠道处理，通常为验收合格后发起退款起 1 至 5 个工作日 [1]。"
+eval_0010,policy,请问退款后多久能到账？,policy_query,policy_query,['query_refund_policy'],['query_refund_policy'],completed,completed,True,True,2130.923,"根据知识库中的退款政策，退款到账时间如下：
+
+- 平台在收到退货并验收合格后 **3 个工作日内发起退款**，原路退回通常 **1 至 5 个工作日到账** [1]。
+- 退款时效与限制方面，结果中另提到“5 个工作日到账” [2]。
+
+另外，退款申请需先完成退货物流（订单已发货时）[1][2]；未发货订单可直接取消并全额退款 [2]。退款进度可通过订单号查询，状态包括待审核、待退货、退款中、已完成、已驳回 [2]。
+
+引用来源：[1] refund_policy.md (doc_b1e4a8a33e19:v1:c1)；[2] refund_policy.md (doc_b1e4a8a33e1"

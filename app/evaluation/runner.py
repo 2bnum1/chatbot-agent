@@ -254,17 +254,21 @@ def run_evaluation(cases: list[dict[str, Any]], *, settings: Settings | None = N
             "case_count": len(cases),
             "provider": llm.provider_name,
             "model": settings.LLM_MODEL,
-            "notice": "所有指标由真实系统运行计算；模拟数据/离线确定性模式，非伪造结果",
+            "notice": (
+                "所有指标由真实系统运行计算；使用真实大模型供应商与模拟业务数据，非伪造结果"
+                if llm.provider_name != "mock"
+                else "所有指标由真实系统运行计算；模拟数据/离线确定性模式，非伪造结果"
+            ),
             "Intent Accuracy": round(intent_correct / len(cases), 4),
             "Retrieval Recall@5": round(float(np.mean(recalls)), 4) if recalls else 0.0,
             "MRR": round(float(np.mean(mrrs)), 4) if mrrs else 0.0,
             "NDCG@10": round(float(np.mean(ndcgs)), 4) if ndcgs else 0.0,
             "Tool Selection Accuracy": round(tool_sel_correct / max(1, tool_sel_total), 4),
-            "Tool Argument Accuracy": round(arg_correct / max(1, arg_total), 4),
+            "Tool Argument Accuracy": round(arg_correct / arg_total, 4) if arg_total else None,
             "Task Completion Rate": round(completed / len(cases), 4),
-            "Groundedness": round(float(np.mean(grounded_scores)), 4) if grounded_scores else 0.0,
-            "Grounded Keyword Coverage": round(keyword_covered / max(1, keyword_total), 4),
-            "Failure Recovery Rate": round(recovery_ok / max(1, recovery_total), 4),
+            "Groundedness": round(float(np.mean(grounded_scores)), 4) if grounded_scores else None,
+            "Grounded Keyword Coverage": round(keyword_covered / keyword_total, 4) if keyword_total else None,
+            "Failure Recovery Rate": round(recovery_ok / recovery_total, 4) if recovery_total else None,
             "P50 Latency (ms)": round(p50, 2),
             "P95 Latency (ms)": round(p95, 2),
             "Token Usage": total_tokens,

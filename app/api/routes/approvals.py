@@ -38,4 +38,5 @@ def decide_approval(approval_id: str, req: DecisionRequest, user: AuthUser = Dep
         "status": resumed.get("status"),
         "answer": resumed.get("final_answer", ""),
         "steps": resumed.get("steps", []),
+        "usage": resumed.get("usage", {}),
     }

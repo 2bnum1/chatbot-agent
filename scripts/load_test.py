@@ -1,7 +1,9 @@
 """轻量性能压测：并发调用真实 FastAPI 应用，统计吞吐与延迟分位数。"""
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -12,8 +14,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from fastapi.testclient import TestClient
 
-from app.main import create_app
-
 PAYLOADS = [
     {"message": "七天无理由退款的条件是什么？", "user_id": "u_alice"},
     {"message": "查询订单 ORD-1001 的详情", "user_id": "u_alice"},
@@ -23,6 +23,16 @@ PAYLOADS = [
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="并发性能压测")
+    parser.add_argument("--live", action="store_true", help="使用 .env 中的真实 LLM 供应商（会消耗 API 额度）")
+    args = parser.parse_args()
+    if not args.live:
+        os.environ["LLM_PROVIDER"] = "mock"
+        os.environ["LLM_API_KEY"] = ""
+    from app.core.config import get_settings
+    get_settings.cache_clear()
+    from app.main import create_app
+
     client = TestClient(create_app())
     total = 60
     concurrency = 8

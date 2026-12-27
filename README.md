@@ -60,6 +60,29 @@ LLM_TIMEOUT=30.0
 
 供应商差异（认证头、content 结构、tool_calls 参数、usage 字段、额外头/请求体）在 `app/llm/adapter.py` 归一化。
 
+### 真实 DeepSeek 联调（已验证）
+
+将 DeepSeek 凭证写入本地 `.env`（已被 `.gitignore` 忽略，禁止写入源码）：
+
+```bash
+LLM_PROVIDER=deepseek
+LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_API_KEY=<你的 DeepSeek API Key>
+LLM_MODEL=deepseek-chat
+LLM_TEMPERATURE=0.1
+LLM_TIMEOUT=30.0
+LLM_COST_PER_1K_TOKENS=0.002
+```
+
+一键验证真实大模型（适配层 + 8 个核心场景 + 审批/重试/隔离/注入 + Token 成本）：
+```bash
+python scripts/verify_live_llm.py          # 输出 data/evaluation/live_llm_verification.json
+python scripts/run_evaluation.py --live --limit 10   # 真实模型评测（结果单独存于 data/evaluation/live_eval/）
+python scripts/load_test.py --live         # 真实模型压测（会消耗 API 额度）
+```
+
+> 自动化测试 `python -m pytest -q` 与默认 `scripts/run_evaluation.py` 强制使用确定性 Mock 模型，保证离线可复现且不消耗真实 API 额度。
+
 ## Demo 演示流程
 
 前端「对话演示」页提供一键场景按钮，也可直接调用 REST API：

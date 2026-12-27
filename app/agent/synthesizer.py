@@ -10,6 +10,7 @@ from app.tools.base import ToolContext
 class AnswerSynthesizer:
     def __init__(self, client: LLMClient):
         self.client = client
+        self.last_usage = None
 
     def synthesize(self, *, query: str, state: dict[str, Any]) -> str:
         deterministic = self._deterministic_answer(query, state)
@@ -17,8 +18,8 @@ class AnswerSynthesizer:
         if self.client.provider_name == "mock":
             return deterministic
         prompt = (
-            "请仅依据下面已验证的工具执行结果回答用户问题，并保留引用编号 [1]/[2]。"
-            "不要编造任何未出现在结果中的订单、金额或政策。\n\n"
+            "请仅依据下面已验证的工具执行结果回答用户问题，并保留结果中已有的引用编号 [1]/[2]；"
+            "不得添加结果中不存在的引用编号，也不得编造任何未出现在结果中的订单、金额或政策。\n\n"
             f"用户问题：{query}\n工具结果：{deterministic}"
         )
         resp = self.client.complete(
@@ -27,9 +28,9 @@ class AnswerSynthesizer:
                     LLMMessage(role="system", content="你是企业售后客服 Agent，回答必须 grounded 于工具结果。"),
                     LLMMessage(role="user", content=prompt),
                 ],
-                extra={"mock_content": deterministic},
             )
         )
+        self.last_usage = resp.usage
         return resp.content.strip() or deterministic
 
     @staticmethod
