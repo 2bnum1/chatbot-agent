@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise-Agent-Platform · 模拟售后客服 Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Enterprise-Agent-Platform</h1>
+      <p class="subtitle">企业级智能业务 Agent 平台 · 模拟售后客服</p>
+    </div>
+    <div class="badge">全部业务数据为模拟数据 · Mock API</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="chat">对话演示</button>
+    <button class="tab" data-tab="rag">知识检索</button>
+    <button class="tab" data-tab="tools">工具 / MCP</button>
+    <button class="tab" data-tab="memory">用户记忆</button>
+    <button class="tab" data-tab="status">运行状态</button>
+  </nav>
+
+  <main>
+    <section id="tab-chat" class="panel active">
+      <div class="sidebar">
+        <h3>身份与会话</h3>
+        <label>模拟用户
+          <select id="userSelect">
+            <option value="u_alice">u_alice（有退款权限）</option>
+            <option value="u_demo">u_demo（有退款/改地址权限）</option>
+            <option value="u_bob">u_bob（无退款权限）</option>
+            <option value="u_admin">u_admin（主管）</option>
+          </select>
+        </label>
+        <label>会话 ID
+          <input id="sessionInput" placeholder="留空自动生成" />
+        </label>
+        <button id="newSessionBtn" class="secondary">新建会话</button>
+
+        <h3>演示场景</h3>
+        <div class="scenarios" id="scenarios"></div>
+
+        <h3>待审批 <span id="pendingCount" class="count">0</span></h3>
+        <div id="pendingList" class="pending-list">暂无待审批任务</div>
+      </div>
+
+      <div class="chat-area">
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="2" placeholder="输入需求，例如：我要申请退款 ORD-1001，金额 299 元"></textarea>
+          <button type="submit">发送</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-rag" class="panel">
+      <h2>RAG 混合检索（Qdrant + BM25 + RRF + Rerank）</h2>
+      <form id="ragForm" class="row">
+        <input id="ragQuery" value="七天无理由退款的条件是什么？" />
+        <select id="ragStrategy">
+          <option value="hybrid_rerank">hybrid_rerank</option>
+          <option value="hybrid">hybrid</option>
+          <option value="bm25">bm25</option>
+          <option value="vector">vector</option>
+        </select>
+        <button type="submit">检索</button>
+      </form>
+      <div id="ragResults" class="card-list"></div>
+    </section>
+
+    <section id="tab-tools" class="panel">
+      <h2>MCP / 业务工具目录</h2>
+      <div class="row">
+        <button id="loadToolsBtn">刷新工具目录</button>
+        <button id="loadMcpToolsBtn" class="secondary">通过 MCP 协议发现工具</button>
+      </div>
+      <div id="toolsList" class="card-list"></div>
+    </section>
+
+    <section id="tab-memory" class="panel">
+      <h2>用户长期记忆（严格按 user_id 隔离）</h2>
+      <form id="memoryForm" class="row">
+        <input id="memKey" placeholder="键，如 language" />
+        <input id="memContent" placeholder="内容，如 偏好中文回复" />
+        <button type="submit">保存记忆</button>
+      </form>
+      <div id="memoryList" class="card-list"></div>
+    </section>
+
+    <section id="tab-status" class="panel">
+      <h2>运行与评测状态</h2>
+      <pre id="statusView" class="json-view">加载中...</pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

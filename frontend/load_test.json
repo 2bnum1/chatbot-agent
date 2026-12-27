@@ -1,0 +1,11 @@
+{
+  "requests": 60,
+  "concurrency": 8,
+  "duration_seconds": 2.143,
+  "throughput_rps": 27.99,
+  "error_rate": 0.0,
+  "p50_ms": 154.67,
+  "p95_ms": 1266.09,
+  "p99_ms": 1347.05,
+  "note": "真实并发压测结果；本地 SQLite/in-memory 降级环境，仅作基线参考"
+}

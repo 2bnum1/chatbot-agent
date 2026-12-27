@@ -1,0 +1,33 @@
+{
+  "_note": "模拟数据：仅用于本地开发与离线评测，API Key 为开发占位符，不是真实凭证",
+  "users": [
+    {
+      "id": "u_demo",
+      "display_name": "演示客户",
+      "role": "customer",
+      "permissions": ["order:read", "logistics:read", "policy:read", "refund:create", "ticket:create", "address:update"],
+      "api_key": "mock-key-u-demo"
+    },
+    {
+      "id": "u_alice",
+      "display_name": "模拟用户 Alice",
+      "role": "customer",
+      "permissions": ["order:read", "logistics:read", "policy:read", "refund:create", "ticket:create", "address:update"],
+      "api_key": "mock-key-u-alice"
+    },
+    {
+      "id": "u_bob",
+      "display_name": "模拟用户 Bob",
+      "role": "customer",
+      "permissions": ["order:read", "logistics:read", "policy:read", "ticket:create"],
+      "api_key": "mock-key-u-bob"
+    },
+    {
+      "id": "u_admin",
+      "display_name": "模拟主管",
+      "role": "supervisor",
+      "permissions": ["order:read", "logistics:read", "policy:read", "refund:create", "ticket:create", "address:update", "approval:decide", "audit:read"],
+      "api_key": "mock-key-u-admin"
+    }
+  ]
+}

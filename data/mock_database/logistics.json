@@ -1,0 +1,559 @@
+{
+  "_note": "模拟数据：物流轨迹仅用于平台演示与离线评测",
+  "logistics": [
+    {
+      "order_id": "ORD-1001",
+      "tracking_no": "MOCK-SF-1001",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 10:00 本人签收，模拟市 A 区",
+      "timeline": [
+        "2026-12-20 11:00 模拟仓库已揽收",
+        "2026-12-22 08:30 模拟转运中心发出",
+        "2026-12-23 10:00 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-1002",
+      "tracking_no": "MOCK-JD-1002",
+      "carrier": "模拟京东物流",
+      "status": "运输中",
+      "latest_event": "2026-12-26 18:00 到达模拟分拨中心",
+      "timeline": [
+        "2026-12-25 12:00 模拟仓库已揽收",
+        "2026-12-26 18:00 到达模拟分拨中心"
+      ]
+    },
+    {
+      "order_id": "ORD-1003",
+      "tracking_no": "MOCK-SF-1003",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-11-24 09:00 代收点签收",
+      "timeline": [
+        "2026-11-20 12:00 模拟仓库已揽收",
+        "2026-11-24 09:00 代收点签收"
+      ]
+    },
+    {
+      "order_id": "ORD-2001",
+      "tracking_no": "MOCK-YT-2001",
+      "carrier": "模拟圆通快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 12:00 本人签收",
+      "timeline": [
+        "2026-12-22 14:00 模拟仓库已揽收",
+        "2026-12-24 12:00 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-3001",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-3002",
+      "tracking_no": "MOCK-SF-3002",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 08:00 本人签收",
+      "timeline": [
+        "2026-12-21 10:00 模拟仓库已揽收",
+        "2026-12-24 08:00 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0001",
+      "tracking_no": "MOCK-EV-0001",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-25 15:05 本人签收",
+      "timeline": [
+        "2026-12-23 15:05 模拟仓库已揽收",
+        "2026-12-25 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0002",
+      "tracking_no": "MOCK-EV-0002",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 15:05 本人签收",
+      "timeline": [
+        "2026-12-22 15:05 模拟仓库已揽收",
+        "2026-12-24 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0003",
+      "tracking_no": "MOCK-EV-0003",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 15:05 本人签收",
+      "timeline": [
+        "2026-12-21 15:05 模拟仓库已揽收",
+        "2026-12-23 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0004",
+      "tracking_no": "MOCK-EV-0004",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-22 15:05 本人签收",
+      "timeline": [
+        "2026-12-20 15:05 模拟仓库已揽收",
+        "2026-12-22 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0005",
+      "tracking_no": "MOCK-EV-0005",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-26 15:05 本人签收",
+      "timeline": [
+        "2026-12-24 15:05 模拟仓库已揽收",
+        "2026-12-26 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0006",
+      "tracking_no": "MOCK-EV-0006",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-25 15:05 本人签收",
+      "timeline": [
+        "2026-12-23 15:05 模拟仓库已揽收",
+        "2026-12-25 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0007",
+      "tracking_no": "MOCK-EV-0007",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 15:05 本人签收",
+      "timeline": [
+        "2026-12-22 15:05 模拟仓库已揽收",
+        "2026-12-24 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0008",
+      "tracking_no": "MOCK-EV-0008",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 15:05 本人签收",
+      "timeline": [
+        "2026-12-21 15:05 模拟仓库已揽收",
+        "2026-12-23 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0009",
+      "tracking_no": "MOCK-EV-0009",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-22 15:05 本人签收",
+      "timeline": [
+        "2026-12-20 15:05 模拟仓库已揽收",
+        "2026-12-22 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0010",
+      "tracking_no": "MOCK-EV-0010",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-26 15:05 本人签收",
+      "timeline": [
+        "2026-12-24 15:05 模拟仓库已揽收",
+        "2026-12-26 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0011",
+      "tracking_no": "MOCK-EV-0011",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-25 15:05 本人签收",
+      "timeline": [
+        "2026-12-23 15:05 模拟仓库已揽收",
+        "2026-12-25 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0012",
+      "tracking_no": "MOCK-EV-0012",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 15:05 本人签收",
+      "timeline": [
+        "2026-12-22 15:05 模拟仓库已揽收",
+        "2026-12-24 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0013",
+      "tracking_no": "MOCK-EV-0013",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 15:05 本人签收",
+      "timeline": [
+        "2026-12-21 15:05 模拟仓库已揽收",
+        "2026-12-23 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0014",
+      "tracking_no": "MOCK-EV-0014",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-22 15:05 本人签收",
+      "timeline": [
+        "2026-12-20 15:05 模拟仓库已揽收",
+        "2026-12-22 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0015",
+      "tracking_no": "MOCK-EV-0015",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-26 15:05 本人签收",
+      "timeline": [
+        "2026-12-24 15:05 模拟仓库已揽收",
+        "2026-12-26 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0016",
+      "tracking_no": "MOCK-EV-0016",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-25 15:05 本人签收",
+      "timeline": [
+        "2026-12-23 15:05 模拟仓库已揽收",
+        "2026-12-25 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0017",
+      "tracking_no": "MOCK-EV-0017",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 15:05 本人签收",
+      "timeline": [
+        "2026-12-22 15:05 模拟仓库已揽收",
+        "2026-12-24 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0018",
+      "tracking_no": "MOCK-EV-0018",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 15:05 本人签收",
+      "timeline": [
+        "2026-12-21 15:05 模拟仓库已揽收",
+        "2026-12-23 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0019",
+      "tracking_no": "MOCK-EV-0019",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-22 15:05 本人签收",
+      "timeline": [
+        "2026-12-20 15:05 模拟仓库已揽收",
+        "2026-12-22 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0020",
+      "tracking_no": "MOCK-EV-0020",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-26 15:05 本人签收",
+      "timeline": [
+        "2026-12-24 15:05 模拟仓库已揽收",
+        "2026-12-26 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0021",
+      "tracking_no": "MOCK-EV-0021",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-25 15:05 本人签收",
+      "timeline": [
+        "2026-12-23 15:05 模拟仓库已揽收",
+        "2026-12-25 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0022",
+      "tracking_no": "MOCK-EV-0022",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 15:05 本人签收",
+      "timeline": [
+        "2026-12-22 15:05 模拟仓库已揽收",
+        "2026-12-24 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0023",
+      "tracking_no": "MOCK-EV-0023",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 15:05 本人签收",
+      "timeline": [
+        "2026-12-21 15:05 模拟仓库已揽收",
+        "2026-12-23 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0024",
+      "tracking_no": "MOCK-EV-0024",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-22 15:05 本人签收",
+      "timeline": [
+        "2026-12-20 15:05 模拟仓库已揽收",
+        "2026-12-22 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0025",
+      "tracking_no": "MOCK-EV-0025",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-26 15:05 本人签收",
+      "timeline": [
+        "2026-12-24 15:05 模拟仓库已揽收",
+        "2026-12-26 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0026",
+      "tracking_no": "MOCK-EV-0026",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-25 15:05 本人签收",
+      "timeline": [
+        "2026-12-23 15:05 模拟仓库已揽收",
+        "2026-12-25 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0027",
+      "tracking_no": "MOCK-EV-0027",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-24 15:05 本人签收",
+      "timeline": [
+        "2026-12-22 15:05 模拟仓库已揽收",
+        "2026-12-24 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0028",
+      "tracking_no": "MOCK-EV-0028",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-23 15:05 本人签收",
+      "timeline": [
+        "2026-12-21 15:05 模拟仓库已揽收",
+        "2026-12-23 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0029",
+      "tracking_no": "MOCK-EV-0029",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-22 15:05 本人签收",
+      "timeline": [
+        "2026-12-20 15:05 模拟仓库已揽收",
+        "2026-12-22 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-E0030",
+      "tracking_no": "MOCK-EV-0030",
+      "carrier": "模拟顺丰快递",
+      "status": "已签收",
+      "latest_event": "2026-12-26 15:05 本人签收",
+      "timeline": [
+        "2026-12-24 15:05 模拟仓库已揽收",
+        "2026-12-26 15:05 本人签收"
+      ]
+    },
+    {
+      "order_id": "ORD-A0001",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0002",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0003",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0004",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0005",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0006",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0007",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0008",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0009",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0010",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0011",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0012",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0013",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0014",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0015",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0016",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0017",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0018",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0019",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    },
+    {
+      "order_id": "ORD-A0020",
+      "tracking_no": "",
+      "carrier": "模拟快递",
+      "status": "待揽收",
+      "latest_event": "包裹尚未揽收，可申请修改收货地址",
+      "timeline": []
+    }
+  ]
+}

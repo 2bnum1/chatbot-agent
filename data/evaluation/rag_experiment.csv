@@ -1,0 +1,5 @@
+strategy,Recall@5,MRR,NDCG@10
+bm25,1.0,0.94,0.9476
+vector,1.0,0.98,0.9793
+hybrid,1.0,0.9733,0.9751
+hybrid_rerank,1.0,0.9333,0.9505
